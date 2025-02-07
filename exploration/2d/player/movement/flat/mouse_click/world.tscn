@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2b4v40ylcfjc"]
+
+[ext_resource type="PackedScene" uid="uid://bauyp5xcd3c3n" path="res://exploration/2d/tileset/flat/flat_tileset.tscn" id="1_wtd1c"]
+[ext_resource type="PackedScene" uid="uid://c8gw744o5v8p" path="res://exploration/2d/player/movement/flat/mouse_click/player.tscn" id="2_rnvhd"]
+
+[node name="World" type="Node2D"]
+
+[node name="Tileset" parent="." instance=ExtResource("1_wtd1c")]
+
+[node name="Player" parent="." instance=ExtResource("2_rnvhd")]
+position = Vector2(199, 117)
