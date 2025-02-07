@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://kodwe8v37fkh"]
+
+[ext_resource type="TileSet" uid="uid://chre45u45ukgg" path="res://shared/assets/tilesets/kenny/tiny_dungeon/tiny_dungeon_tile_set.tres" id="1_phcdt"]
+
+[node name="TinyDungeonTileMapLayer" type="TileMapLayer"]
+tile_set = ExtResource("1_phcdt")
