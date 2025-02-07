@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://d2lbiclkev6j2"]
+
+[ext_resource type="Texture2D" uid="uid://bwix6xnft31xu" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/p1_stand.png" id="1_dl6jo"]
+[ext_resource type="Script" uid="uid://bjwvqj2sxaiia" path="res://exploration/2d/player/movement/platformer/player.gd" id="1_gj5o2"]
+[ext_resource type="Texture2D" uid="uid://xsx6wvygp81g" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/walk/p1_walk03.png" id="2_pxbkd"]
+[ext_resource type="Texture2D" uid="uid://d1gpobnb6ud6l" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/p1_duck.png" id="2_r685r"]
+[ext_resource type="Texture2D" uid="uid://dvaqjubaf5t8u" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/walk/p1_walk04.png" id="3_av1mn"]
+[ext_resource type="Texture2D" uid="uid://bvkqajrb3xkvu" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/p1_hurt.png" id="3_gj5o2"]
+[ext_resource type="Texture2D" uid="uid://b48rtyk57n8b7" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/walk/p1_walk05.png" id="4_r685r"]
+[ext_resource type="Texture2D" uid="uid://dp3m2lfsvjodf" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/p1_jump.png" id="4_ws3nx"]
+[ext_resource type="Texture2D" uid="uid://dl8ba4opceo7p" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/walk/p1_walk06.png" id="5_gj5o2"]
+[ext_resource type="Texture2D" uid="uid://by8sgrp745p6i" path="res://shared/assets/tilesets/kenny/platformer_deluxe/p1/walk/p1_walk07.png" id="6_ws3nx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_inhf2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dl6jo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_r685r")
+}],
+"loop": true,
+"name": &"duck",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gj5o2")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ws3nx")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pxbkd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_av1mn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r685r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gj5o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ws3nx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r685r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_av1mn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pxbkd")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 14.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r685r"]
+radius = 22.0
+height = 84.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_gj5o2")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_inhf2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_r685r")
