@@ -15,6 +15,11 @@ run/main_scene="uid://6g8eegdr5k1p"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://shared/assets/icons/science.svg"
 
+[autoload]
+
+Global="*res://shared/globals/global.gd"
+Util="*res://shared/globals/util.gd"
+
 [display]
 
 window/stretch/mode="viewport"
