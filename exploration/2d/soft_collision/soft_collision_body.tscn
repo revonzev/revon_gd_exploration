@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://dcramdjmkco23"]
+
+[ext_resource type="Script" uid="uid://c0yebq88lv3bh" path="res://exploration/2d/soft_collision/soft_collision_body.gd" id="1_f6vkt"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7tqht"]
+radius = 50.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tqht"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f6vkt"]
+radius = 50.2892
+
+[node name="SoftCollisionBody" type="Area2D"]
+collision_layer = 8
+script = ExtResource("1_f6vkt")
+dynamic_separation_area = false
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("SphereMesh_7tqht")
+
+[node name="SeperationArea2D" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeperationArea2D"]
+shape = SubResource("CircleShape2D_7tqht")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_f6vkt")
