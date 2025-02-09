@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b14jflv3xfptv"]
+
+[ext_resource type="PackedScene" uid="uid://kksla5s3qasr" path="res://exploration/2d/player/movement/flat/x_y/player.tscn" id="1_b0urg"]
+
+[node name="Player" instance=ExtResource("1_b0urg")]
+
+[node name="Camera2D" parent="." index="2"]
+visible = false
+enabled = false

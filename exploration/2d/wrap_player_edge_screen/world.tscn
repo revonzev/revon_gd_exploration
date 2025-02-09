@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmpxw0g47moyu"]
+
+[ext_resource type="PackedScene" uid="uid://b14jflv3xfptv" path="res://exploration/2d/wrap_player_edge_screen/player.tscn" id="1_rvike"]
+[ext_resource type="Script" uid="uid://bk5ep7xb1eofi" path="res://exploration/2d/wrap_player_edge_screen/player.gd" id="2_ccgcd"]
+
+[node name="World" type="Node2D"]
+
+[node name="Player" parent="." node_paths=PackedStringArray("start_wrap_marker", "end_wrap_marker") instance=ExtResource("1_rvike")]
+position = Vector2(154, 81)
+script = ExtResource("2_ccgcd")
+start_wrap_marker = NodePath("../WrapMarkers/StartWrapMarker")
+end_wrap_marker = NodePath("../WrapMarkers/EndWrapMarker")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(192, 108)
+zoom = Vector2(3, 3)
+
+[node name="WrapMarkers" type="Node2D" parent="."]
+
+[node name="StartWrapMarker" type="Marker2D" parent="WrapMarkers"]
+
+[node name="EndWrapMarker" type="Marker2D" parent="WrapMarkers"]
+position = Vector2(384, 216)
