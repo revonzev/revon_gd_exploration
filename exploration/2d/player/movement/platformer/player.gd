@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 @export var speed = 300.0
 @export var jump_velocity = -400.0
+@export_range(0.0, 1.0) var friction = 0.1
+@export_range(0.0, 1.0) var acceleration = 0.25
 
 var direction: int = 0
 
@@ -16,9 +18,9 @@ func _physics_process(delta: float) -> void:
 
 	direction = Input.get_axis("move_left", "move_right")
 	if direction:
-		velocity.x = direction * speed
+		velocity.x = lerp(velocity.x, direction * speed, acceleration)
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = lerp(velocity.x, 0.0, friction)
 
 	move_and_slide()
 	apply_animation()
