@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 
 func _physics_process(_delta: float) -> void:
-	var direction: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_down", &"move_up")
+	var direction: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	velocity = direction * speed
 
 	move_and_slide()
