@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnfiprutxd6l8"]
+
+[ext_resource type="Texture2D" uid="uid://bhiwivvlbslqy" path="res://shared/assets/tilesets/kenny/tiny_dungeon/tiny_dungeon_tilemap.png" id="1_6sn8s"]
+[ext_resource type="Script" uid="uid://cryomwk737udb" path="res://exploration/2d/player/movement/flat/grid/player.gd" id="1_knbs7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knbs7"]
+atlas = ExtResource("1_6sn8s")
+region = Rect2(16, 112, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vscq"]
+size = Vector2(10, 14)
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_knbs7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = SubResource("AtlasTexture_knbs7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5vscq")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+unique_name_in_owner = true
